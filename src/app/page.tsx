@@ -49,8 +49,7 @@ const Home = () => (
             <p>
               <strong>Tran Hai Duc, AI and full-stack engineer</strong>I build
               AI products end to end: retrieval, RAG and model serving, plus the
-              web and desktop apps people use them in. I work part-time at
-              OptimAI Network and study Computer Vision at HCMUS.
+              web and desktop apps people use them in. I study Computer Vision at HCMUS.
             </p>
             <p className="soft">
               Looking for an AI engineering role. Based in Ho Chi Minh City.
