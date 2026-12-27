@@ -1,33 +1,22 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
-    ],
-  },
-  experimental: {
-    isrFlushToDisk: false, // Ngăn ISR cache xuống disk
-  },
-  headers: async () => [
-    {
-      source: "/(.*)",
-      headers: [
-        {
-          key: "Cache-Control",
-          value: "no-store, no-cache, must-revalidate, proxy-revalidate",
-        },
-        { key: "Pragma", value: "no-cache" },
-        { key: "Expires", value: "0" },
-      ],
-    },
+  // Project pages used numeric ids before they had slugs.
+  redirects: async () => [
+    { source: "/project", destination: "/#work", permanent: false },
+    ...Object.entries({
+      1: "/#work",
+      2: "/project/rush-hour",
+      3: "/#work",
+      4: "/project/holyann-explore",
+      5: "/project/video-summarization",
+      6: "/#work",
+    }).map(([id, destination]) => ({
+      source: `/project/${id}`,
+      destination,
+      permanent: false,
+    })),
   ],
-  webpack: (config, { dev }) => {
-    if (dev) {
-      config.cache = false; // Tắt cache trên Webpack Dev Server
-    }
-    return config;
-  },
 };
 
 export default nextConfig;

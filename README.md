@@ -1,80 +1,27 @@
-# HappyDuckCoder · Portfolio
+# Duckilot portfolio
 
-Personal portfolio and blog site for **HappyDuckCoder** (Duckilot) — AI Engineer, Full-Stack Developer, Tech Lead.
+Personal portfolio of Tran Hai Duc: https://pfduckilot.vercel.app
 
-🔗 **[GitHub](https://github.com/HappyDuckCoder)**
+Built with Next.js 15, React 19 and TypeScript. The home page and project pages are static.
 
----
+## Edit the content
 
-## Sections
+| What | Where |
+| --- | --- |
+| Projects, experience, skills, links | `src/lib/portfolio.ts` |
+| Home page | `src/app/page.tsx` |
+| Project pages | `src/app/project/[slug]/page.tsx` |
+| Portfolio styles | `src/app/site.css` |
+| CV | `public/tran-hai-duc-cv.pdf` (no phone number) |
+| Share image | `public/og.png` |
 
-- **Hero** — Intro, portrait, Lottie animation
-- **About** — Bio, tech stack (React, Node.js, Python, Computer Vision, etc.), Marquee
-- **Projects** — Ceremony-style grid with featured project, cards with image fallback (Picsum)
-- **Experience** — Timeline (HCMUS, OptimAI, Asoft), scroll animations, card images
-- **Awards** — Top 1 AI Innovation HCMUS, Top 6 SoictAI
-- **Contact** — Light theme, form, social links
-- **Blog** — Under development (placeholder page)
+To add a project, add an entry to `projects` in `src/lib/portfolio.ts`. Its page and sitemap entry are created from it.
 
----
-
-## Tech Stack
-
-- **Framework:** Next.js 15, React 19
-- **Styling:** Tailwind CSS, tailwindcss-animate
-- **UI / Motion:** Framer Motion, Radix UI, Lucide + React Icons
-- **Other:** Lottie (client-only), TypeScript
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or pnpm
-
-### Install
+## Run it
 
 ```bash
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-### Build & Start
-
-```bash
-npm run build
-npm start
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
----
-
-## Project Structure (main)
-
-```
-src/
-├── app/           # Next.js app router (page, layout, blog)
-├── components/    # Hero, About, MyProject, Experience, Contact, Footer, etc.
-├── lib/           # data (projects, blog), metadata, utils
-└── hooks/         # use-mobile, etc.
-```
-
----
-
-## License
-
-Private. © HappyDuckCoder.
+Before pushing, run `npm run lint` and `npm run build`. Pushing `main` deploys to Vercel.
